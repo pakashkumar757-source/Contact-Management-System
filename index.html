@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Management System</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+.container{
+background:white;
+width:360px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:5px;
+}
+
+button{
+padding:7px;
+margin:3px;
+border:none;
+cursor:pointer;
+color:white;
+}
+
+.add{background:blue;}
+.delete{background:red;}
+.edit{background:green;}
+
+.contact{
+background:#eee;
+margin:5px;
+padding:8px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Contact Management System</h1>
+
+<div class="container">
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="text" id="phone" placeholder="Enter Phone">
+<input type="email" id="email" placeholder="Enter Email">
+
+<button class="add" onclick="addContact()">Add Contact</button>
+
+<br><br>
+
+<input type="text" id="search" placeholder="Search Contact" onkeyup="searchContact()">
+
+<div id="contactList"></div>
+
+</div>
+
+<script>
+
+function addContact(){
+
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let email=document.getElementById("email").value.trim();
+
+let namePattern=/^[A-Za-z ]+$/;
+let phonePattern=/^[0-9]{10}$/;
+let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if(!namePattern.test(name)){
+alert("Name must contain only alphabets");
+return;
+}
+
+if(!phonePattern.test(phone)){
+alert("Phone number must be exactly 10 digits");
+return;
+}
+
+if(!emailPattern.test(email)){
+alert("Enter a valid email with @");
+return;
+}
+
+/* Duplicate Check */
+
+let contacts=document.getElementsByClassName("contact");
+
+for(let i=0;i<contacts.length;i++){
+if(contacts[i].innerText.includes(phone)){
+alert("This phone number already exists");
+return;
+}
+}
+
+/* Add Contact */
+
+let contact=document.createElement("div");
+contact.className="contact";
+
+let text=document.createElement("span");
+text.innerText=name+" | "+phone+" | "+email;
+
+let editBtn=document.createElement("button");
+editBtn.innerText="Edit";
+editBtn.className="edit";
+
+editBtn.onclick=function(){
+
+let newName=prompt("Edit Name",name);
+let newPhone=prompt("Edit Phone",phone);
+let newEmail=prompt("Edit Email",email);
+
+if(newName && newPhone && newEmail){
+text.innerText=newName+" | "+newPhone+" | "+newEmail;
+}
+
+}
+
+let delBtn=document.createElement("button");
+delBtn.innerText="Delete";
+delBtn.className="delete";
+
+delBtn.onclick=function(){
+contact.remove();
+}
+
+contact.appendChild(text);
+contact.appendChild(editBtn);
+contact.appendChild(delBtn);
+
+document.getElementById("contactList").appendChild(contact);
+
+document.getElementById("name").value="";
+document.getElementById("phone").value="";
+document.getElementById("email").value="";
+
+}
+
+function searchContact(){
+
+let input=document.getElementById("search").value.toLowerCase();
+let contacts=document.getElementsByClassName("contact");
+
+for(let i=0;i<contacts.length;i++){
+
+if(contacts[i].innerText.toLowerCase().includes(input)){
+contacts[i].style.display="flex";
+}else{
+contacts[i].style.display="none";
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
